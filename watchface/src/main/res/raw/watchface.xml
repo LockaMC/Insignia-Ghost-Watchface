@@ -77,7 +77,7 @@
 
     <PartText x="20" y="55" width="150" height="34"><Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="24" color="#ffffffff"><Template><![CDATA[%s°]]><Parameter expression="[WEATHER.TEMPERATURE]"/></Template></Font></Text></PartText>
     <PartText x="20" y="84" width="150" height="20"><Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="11" color="#ffaaaaaa">WEATHER</Font></Text></PartText>
-    <PartText x="280" y="55" width="150" height="34"<Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="24" color="#ffffffff"><Template><![CDATA[%s]]><Parameter expression="[STEP_COUNT]"/></Template></Font></Text></PartText>
+
     
 
     <PartDraw x="137" y="116" width="176" height="176">
