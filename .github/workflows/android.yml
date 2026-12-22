@@ -33,6 +33,10 @@ jobs:
               except Exception as error:
                   raise RuntimeError(f"Invalid PNG resource: {path}: {error}") from error
           PY
+      - name: Validate Watch Face Format XML (WFF v2)
+        run: |
+          curl -L --fail --silent --show-error https://github.com/google/watchface/releases/download/latest/wff-validator.jar -o /tmp/wff-validator.jar
+          java -jar /tmp/wff-validator.jar 2 watchface/src/main/res/raw/watchface.xml
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
       - name: Build resource-only watchface release and sensor bridge debug
