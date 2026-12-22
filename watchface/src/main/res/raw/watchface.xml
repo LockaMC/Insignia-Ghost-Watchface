@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WatchFace width="450" height="450">
+  <Metadata key="CLOCK_TYPE" value="ANALOG" />
+  <Metadata key="PREVIEW_TIME" value="10:08:32" />
+  <Scene backgroundColor="#ff000000">
+    <PartDraw x="16" y="16" width="418" height="418">
+      <Ellipse x="0" y="0" width="418" height="418"><Stroke color="#ff343434" thickness="3" /></Ellipse>
+      <Ellipse x="40" y="40" width="338" height="338"><Stroke color="#ff242424" thickness="2" /></Ellipse>
+    </PartDraw>
+
+    <!-- Upper-left live weather -->
+    <PartText x="35" y="48" width="150" height="52">
+      <Text>
+        <Font family="SYNC_TO_DEVICE" size="22" color="#ffffffff">
+          <Template><![CDATA[%s°]]><Parameter expression="[WEATHER.TEMPERATURE]" /></Template>
+        </Font>
+      </Text>
+    </PartText>
+    <PartText x="35" y="76" width="150" height="28">
+      <Text><Font family="SYNC_TO_DEVICE" size="13" color="#ffaaaaaa">WEATHER</Font></Text>
+    </PartText>
+
+    <!-- Upper-right live step count -->
+    <PartText x="265" y="48" width="150" height="52">
+      <Text>
+        <Font family="SYNC_TO_DEVICE" size="22" color="#ffffffff">
+          <Template><![CDATA[%s]]><Parameter expression="[STEP_COUNT]" /></Template>
+        </Font>
+      </Text>
+    </PartText>
+    <PartText x="265" y="76" width="150" height="28">
+      <Text><Font family="SYNC_TO_DEVICE" size="13" color="#ffaaaaaa">STEPS</Font></Text>
+    </PartText>
+
+    <!-- Main analog dial and red hands -->
+    <PartDraw x="112" y="112" width="226" height="226">
+      <Ellipse x="0" y="0" width="226" height="226"><Stroke color="#ff777777" thickness="2" /></Ellipse>
+      <Ellipse x="8" y="8" width="210" height="210"><Stroke color="#ff292929" thickness="1" /></Ellipse>
+      <Ellipse x="108" y="108" width="10" height="10"><Fill color="#ffe32636" /></Ellipse>
+    </PartDraw>
+    <AnalogClock x="112" y="112" width="226" height="226">
+      <HourHand resource="hour" x="215" y="135" width="20" height="100" pivotX="0.5" pivotY="0.90" tintColor="#ffffffff" />
+      <MinuteHand resource="minute" x="218" y="121" width="14" height="115" pivotX="0.5" pivotY="0.91" tintColor="#ffffffff" />
+      <SecondHand resource="second" x="223" y="116" width="4" height="120" pivotX="0.5" pivotY="0.92" tintColor="#ffe32636">
+        <Variant mode="AMBIENT" target="alpha" value="0" />
+      </SecondHand>
+    </AnalogClock>
+
+    <!-- Large digital time -->
+    <DigitalClock x="105" y="322" width="240" height="58">
+      <TimeText format="hh" x="0" y="0" width="105" height="58">
+        <Font family="SYNC_TO_DEVICE" size="52" color="#ffffffff" />
+      </TimeText>
+      <PartText x="105" y="0" width="30" height="58">
+        <Text><Font family="SYNC_TO_DEVICE" size="48" color="#ffe32636">:</Font></Text>
+      </PartText>
+      <TimeText format="mm" x="135" y="0" width="105" height="58">
+        <Font family="SYNC_TO_DEVICE" size="52" color="#ffffffff" />
+      </TimeText>
+    </DigitalClock>
+
+    <!-- Date -->
+    <PartText x="125" y="382" width="200" height="24">
+      <Text>
+        <Font family="SYNC_TO_DEVICE" size="16" color="#ffcccccc">
+          <Template><![CDATA[%s.%s.%s]]>
+            <Parameter expression="[DAY_OF_MONTH]" />
+            <Parameter expression="[MONTH]" />
+            <Parameter expression="[YEAR]" />
+          </Template>
+        </Font>
+      </Text>
+    </PartText>
+
+    <!-- Lower-left battery -->
+    <PartText x="28" y="315" width="100" height="28">
+      <Text>
+        <Font family="SYNC_TO_DEVICE" size="20" color="#ffffffff">
+          <Template><![CDATA[%s%%]]><Parameter expression="[BATTERY_PERCENT]" /></Template>
+        </Font>
+      </Text>
+    </PartText>
+    <PartText x="28" y="342" width="100" height="22">
+      <Text><Font family="SYNC_TO_DEVICE" size="12" color="#ffaaaaaa">BATTERY</Font></Text>
+    </PartText>
+
+    <!-- Lower-right stress: intentionally unavailable rather than fabricated -->
+    <PartText x="322" y="315" width="100" height="28">
+      <Text><Font family="SYNC_TO_DEVICE" size="20" color="#ffffffff">--</Font></Text>
+    </PartText>
+    <PartText x="322" y="342" width="100" height="22">
+      <Text><Font family="SYNC_TO_DEVICE" size="12" color="#ffaaaaaa">STRESS</Font></Text>
+    </PartText>
+  </Scene>
+</WatchFace>
