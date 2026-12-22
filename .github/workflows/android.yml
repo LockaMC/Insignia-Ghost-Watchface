@@ -1,4 +1,4 @@
-name: Build Insignia Ghost Watchface
+name: Build Insignia Ghost Watchface and Sensor Bridge
 on:
   push:
     branches: [ "main" ]
@@ -18,11 +18,13 @@ jobs:
           java-version: "17"
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
-      - name: Build debug APK
-        run: gradle :watchface:assembleDebug
-      - name: Upload APK
+      - name: Build watchface and sensor bridge
+        run: gradle :watchface:assembleDebug :sensor:assembleDebug
+      - name: Upload APKs
         uses: actions/upload-artifact@v4
         with:
-          name: insignia-ghost-watchface-apk
-          path: watchface/build/outputs/apk/debug/*.apk
+          name: insignia-ghost-apks
+          path: |
+            watchface/build/outputs/apk/debug/*.apk
+            sensor/build/outputs/apk/debug/*.apk
           if-no-files-found: error
