@@ -51,13 +51,13 @@
       <TimeText format="hh" x="0" y="0" width="105" height="58">
         <Font family="SYNC_TO_DEVICE" size="52" color="#ffffffff" />
       </TimeText>
-      <PartText x="105" y="0" width="30" height="58">
-        <Text><Font family="SYNC_TO_DEVICE" size="48" color="#ffe32636">:</Font></Text>
-      </PartText>
       <TimeText format="mm" x="135" y="0" width="105" height="58">
         <Font family="SYNC_TO_DEVICE" size="52" color="#ffffffff" />
       </TimeText>
     </DigitalClock>
+    <PartText x="210" y="322" width="30" height="58">
+      <Text><Font family="SYNC_TO_DEVICE" size="48" color="#ffe32636">:</Font></Text>
+    </PartText>
 
     <!-- Date -->
     <PartText x="125" y="382" width="200" height="24">
