@@ -4,7 +4,9 @@
   <Metadata key="PREVIEW_TIME" value="10:08:32"/>
   <Scene backgroundColor="#ff000000">
     <PartDraw x="0" y="0" width="450" height="450">
-      <Ellipse x="16" y="16" width="418" height="418"><Stroke color="#ff3b3b3b" thickness="3"/></Ellipse>
+      <Ellipse x="8" y="8" width="434" height="434"><Stroke color="#ff777777" thickness="3"/></Ellipse>
+      <Ellipse x="13" y="13" width="424" height="424"><Stroke color="#ff20232a" thickness="2"/></Ellipse>
+      <Ellipse x="22" y="22" width="406" height="406"><Stroke color="#ff090909" thickness="2"/></Ellipse>
       <Ellipse x="26" y="26" width="398" height="398"><Stroke color="#ff171717" thickness="1.5"/></Ellipse>
       <Line startX="225.0" startY="37.0" endX="225.0" endY="21.0"><Stroke color="#ffb8b8b8" thickness="3"/></Line>
       <Line startX="245.3" startY="32.1" endX="246.3" endY="22.1"><Stroke color="#ff555555" thickness="1.2"/></Line>
@@ -66,12 +68,15 @@
       <Line startX="165.1" startY="40.5" endX="162.0" endY="31.0"><Stroke color="#ff555555" thickness="1.2"/></Line>
       <Line startX="184.7" startY="35.2" endX="182.6" endY="25.5"><Stroke color="#ff555555" thickness="1.2"/></Line>
       <Line startX="204.7" startY="32.1" endX="203.7" endY="22.1"><Stroke color="#ff555555" thickness="1.2"/></Line>
-      <Arc centerX="225" centerY="225" width="244" height="244" startAngle="0" endAngle="359.9"><Stroke color="#ff292929" thickness="2"/></Arc>
+      <Arc centerX="225" centerY="225" width="270" height="270" startAngle="0" endAngle="359.9"><Stroke color="#ff777777" thickness="2"/></Arc>
+      <Arc centerX="225" centerY="225" width="262" height="262" startAngle="0" endAngle="359.9"><Stroke color="#ff191919" thickness="2"/></Arc>
       <Arc centerX="225" centerY="225" width="222" height="222" startAngle="0" endAngle="359.9"><Stroke color="#ff555555" thickness="1.2"/></Arc>
-      <Arc centerX="77" centerY="245" width="92" height="92" startAngle="220" endAngle="140"><Stroke color="#ff3b3b3b" thickness="8"/></Arc>
-      <Arc centerX="77" centerY="245" width="92" height="92" startAngle="220" endAngle="140"><Stroke color="#ffe32636" thickness="2"/></Arc>
-      <Arc centerX="373" centerY="245" width="92" height="92" startAngle="220" endAngle="140"><Stroke color="#ff3b3b3b" thickness="8"/></Arc>
-      <Arc centerX="373" centerY="245" width="92" height="92" startAngle="220" endAngle="140"><Stroke color="#ffe32636" thickness="2"/></Arc>
+      <Arc centerX="78" centerY="238" width="122" height="210" startAngle="135" endAngle="225"><Stroke color="#ff22252b" thickness="10"/></Arc>
+      <Arc centerX="78" centerY="238" width="122" height="210" startAngle="135" endAngle="225"><Stroke color="#ff8d929c" thickness="2"/></Arc>
+      <Arc centerX="78" centerY="238" width="122" height="210" startAngle="205" endAngle="225"><Stroke color="#ffe32636" thickness="5"/></Arc>
+      <Arc centerX="372" centerY="238" width="122" height="210" startAngle="135" endAngle="225"><Stroke color="#ff22252b" thickness="10"/></Arc>
+      <Arc centerX="372" centerY="238" width="122" height="210" startAngle="135" endAngle="225"><Stroke color="#ff8d929c" thickness="2"/></Arc>
+      <Arc centerX="372" centerY="238" width="122" height="210" startAngle="135" endAngle="155"><Stroke color="#ffe32636" thickness="5"/></Arc>
       <Ellipse x="219" y="219" width="12" height="12"><Fill color="#ffe32636"/></Ellipse>
     </PartDraw>
 
@@ -80,38 +85,37 @@
 
     
 
-    <PartDraw x="137" y="116" width="176" height="176">
-      <Ellipse x="0" y="0" width="176" height="176"><Stroke color="#ff777777" thickness="2"/></Ellipse>
-      <Ellipse x="7" y="7" width="162" height="162"><Stroke color="#ff292929" thickness="1"/></Ellipse>
-      <Ellipse x="83" y="83" width="10" height="10"><Fill color="#ffe32636"/></Ellipse>
+    <PartDraw x="100" y="68" width="250" height="250">
+      <Ellipse x="0" y="0" width="250" height="250"><Stroke color="#ff9da2ad" thickness="3"/></Ellipse>
+      <Ellipse x="5" y="5" width="240" height="240"><Stroke color="#ff252830" thickness="3"/></Ellipse>
+      <Ellipse x="11" y="11" width="228" height="228"><Stroke color="#ff777d89" thickness="1.5"/></Ellipse>
+      <Ellipse x="18" y="18" width="214" height="214"><Stroke color="#ff14161b" thickness="2"/></Ellipse>
+      <Ellipse x="120" y="120" width="10" height="10"><Fill color="#ffe32636"/></Ellipse>
     </PartDraw>
-    <AnalogClock x="137" y="116" width="176" height="176">
-      <HourHand resource="hour" x="78" y="22" width="20" height="82" pivotX="0.5" pivotY="0.90" tintColor="#ffffffff"/>
-      <MinuteHand resource="minute" x="81" y="8" width="14" height="98" pivotX="0.5" pivotY="0.91" tintColor="#ffffffff"/>
-      <SecondHand resource="second" x="86" y="4" width="4" height="104" pivotX="0.5" pivotY="0.92" tintColor="#ffe32636"><Variant mode="AMBIENT" target="alpha" value="0"/></SecondHand>
+    <AnalogClock x="100" y="68" width="250" height="250">
+      <HourHand resource="hour" x="111" y="30" width="28" height="112" pivotX="0.5" pivotY="0.90" tintColor="#ffffffff"/>
+      <MinuteHand resource="minute" x="115" y="14" width="20" height="132" pivotX="0.5" pivotY="0.91" tintColor="#ffffffff"/>
+      <SecondHand resource="second" x="123" y="8" width="4" height="142" pivotX="0.5" pivotY="0.92" tintColor="#ffe32636"><Variant mode="AMBIENT" target="alpha" value="0"/></SecondHand>
     </AnalogClock>
 
-    <PartText x="23" y="217" width="108" height="24"><Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="13" color="#ffaaaaaa">STRESS</Font></Text></PartText>
-    <PartText x="23" y="242" width="108" height="30"><Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="22" color="#ffffffff">--</Font></Text></PartText>
-    <PartText x="319" y="217" width="108" height="24"><Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="13" color="#ffaaaaaa">BATTERY</Font></Text></PartText>
-    <PartText x="319" y="242" width="108" height="30"><Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="22" color="#ffffffff"><Template><![CDATA[%s%%]]><Parameter expression="[BATTERY_PERCENT]"/></Template></Font></Text></PartText>
+    <PartText x="20" y="214" width="116" height="24"><Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="13" color="#ffbfc3cc">STRES</Font></Text></PartText>
+    <PartText x="20" y="240" width="116" height="34"><Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="25" color="#ffffffff">--</Font></Text></PartText>
+    <PartText x="314" y="214" width="116" height="24"><Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="13" color="#ffbfc3cc">BATARYA</Font></Text></PartText>
+    <PartText x="314" y="240" width="116" height="34"><Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="25" color="#ffffffff"><Template><![CDATA[%s%%]]><Parameter expression="[BATTERY_PERCENT]"/></Template></Font></Text></PartText>
 
-    <DigitalClock x="117" y="300" width="216" height="48">
-      <TimeText format="hh" x="0" y="0" width="94" height="48"><Font family="SYNC_TO_DEVICE" size="44" color="#ffffffff"/></TimeText>
-      <TimeText format="mm" x="122" y="0" width="94" height="48"><Font family="SYNC_TO_DEVICE" size="44" color="#ffffffff"/></TimeText>
+    <DigitalClock x="90" y="312" width="270" height="66">
+      <TimeText format="hh" x="0" y="0" width="116" height="66"><Font family="SYNC_TO_DEVICE" size="58" color="#ffffffff"/></TimeText>
+      <TimeText format="mm" x="154" y="0" width="116" height="66"><Font family="SYNC_TO_DEVICE" size="58" color="#ffffffff"/></TimeText>
     </DigitalClock>
-    <PartText x="209" y="300" width="30" height="48"><Text><Font family="SYNC_TO_DEVICE" size="40" color="#ffe32636">:</Font></Text></PartText>
-    <PartText x="115" y="366" width="78" height="24">
+    <PartText x="213" y="311" width="28" height="66"><Text><Font family="SYNC_TO_DEVICE" size="54" color="#ffe32636">:</Font></Text></PartText>
+    <PartText x="132" y="390" width="62" height="22">
       <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="13" color="#ffaaaaaa"><Template><![CDATA[%s]]><Parameter expression="[DAY_OF_MONTH]"/></Template></Font></Text>
     </PartText>
-    <PartText x="184" y="373" width="82" height="24">
+    <PartText x="190" y="390" width="74" height="22">
       <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="13" color="#ffffffff"><Template><![CDATA[%s]]><Parameter expression="[MONTH]"/></Template></Font></Text>
     </PartText>
-    <PartText x="258" y="366" width="72" height="24">
+    <PartText x="260" y="390" width="58" height="22">
       <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="13" color="#ffaaaaaa"><Template><![CDATA[%s]]><Parameter expression="[YEAR]"/></Template></Font></Text>
-    </PartText>
-    <PartText x="326" y="363" width="94" height="32">
-      <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="17" color="#ffffffff"><Template><![CDATA[%s]]><Parameter expression="[STEP_COUNT]"/></Template></Font></Text>
     </PartText>
   </Scene>
 </WatchFace>
