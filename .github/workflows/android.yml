@@ -23,10 +23,15 @@ jobs:
           from pathlib import Path
           from PIL import Image
           for path in Path("watchface/src/main/res").rglob("*.png"):
-              with Image.open(path) as source:
-                  image = source.convert("RGBA")
-                  image.save(path, format="PNG", optimize=False)
-              print(f"Normalized {path}")
+              print(f"Checking {path}", flush=True)
+              try:
+                  with Image.open(path) as source:
+                      source.load()
+                      image = source.convert("RGBA")
+                      image.save(path, format="PNG", optimize=False)
+                  print(f"Normalized {path}", flush=True)
+              except Exception as error:
+                  raise RuntimeError(f"Invalid PNG resource: {path}: {error}") from error
           PY
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
