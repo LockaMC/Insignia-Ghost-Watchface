@@ -14,8 +14,8 @@ public class StressComplicationService extends ComplicationDataSourceService {
         String value = prefs.getBoolean("ready", false)
                 ? String.valueOf(prefs.getInt("estimate", 0)) : "--";
         return new ShortTextComplicationData.Builder(
-                PlainComplicationText.Builder(value).build(),
-                PlainComplicationText.Builder("HRV-based estimate").build()).build();
+                new PlainComplicationText.Builder(value).build(),
+                new PlainComplicationText.Builder("HRV-based estimate").build()).build();
     }
 
     @Override public ComplicationData getPreviewData(ComplicationType type) {
