@@ -96,15 +96,13 @@
     <PartText x="319" y="217" width="108" height="24"><Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="13" color="#ffaaaaaa">BATTERY</Font></Text></PartText>
     <PartText x="319" y="242" width="108" height="30"><Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="22" color="#ffffffff"><Template><![CDATA[%s%%]]><Parameter expression="[BATTERY_PERCENT]"/></Template></Font></Text></PartText>
 
-    <DigitalClock x="105" y="326" width="240" height="54">
+    <DigitalClock x="105" y="318" width="240" height="54">
       <TimeText format="hh" x="0" y="0" width="105" height="54"><Font family="SYNC_TO_DEVICE" size="50" color="#ffffffff"/></TimeText>
       <TimeText format="mm" x="135" y="0" width="105" height="54"><Font family="SYNC_TO_DEVICE" size="50" color="#ffffffff"/></TimeText>
     </DigitalClock>
-    <PartText x="210" y="326" width="30" height="54"><Text><Font family="SYNC_TO_DEVICE" size="46" color="#ffe32636">:</Font></Text></PartText>
-    <PartText x="110" y="382" width="230" height="42">
-      <TextCircular centerX="225" centerY="395" width="220" height="52" startAngle="250" endAngle="110" direction="CLOCKWISE" align="CENTER">
-        <Font family="SYNC_TO_DEVICE" size="15" color="#ffcccccc"><Template><![CDATA[%s  %s  %s]]><Parameter expression="[DAY_OF_MONTH]"/><Parameter expression="[MONTH]"/><Parameter expression="[YEAR]"/></Template></Font>
-      </TextCircular>
+    <PartText x="210" y="318" width="30" height="54"><Text><Font family="SYNC_TO_DEVICE" size="46" color="#ffe32636">:</Font></Text></PartText>
+    <PartText x="105" y="389" width="240" height="28">
+      <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="14" color="#ffcccccc"><Template><![CDATA[%s  -  %s  -  %s]]><Parameter expression="[DAY_OF_MONTH]"/><Parameter expression="[MONTH]"/><Parameter expression="[YEAR]"/></Template></Font></Text>
     </PartText>
   </Scene>
 </WatchFace>
