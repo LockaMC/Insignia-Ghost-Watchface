@@ -53,14 +53,27 @@ for a in range(360):
     d.line((CX+math.cos(ang)*r1, CY+math.sin(ang)*r1,
             CX+math.cos(ang)*r2, CY+math.sin(ang)*r2), fill=c, width=1)
 
-# Central clock bezel and inset satin-metal dial.
+# Central clock bezel is aligned with the live analog clock (center x=225, y=193 in WFF coordinates).
+DIAL_CX, DIAL_CY = 450, 386
 for rad, width, color in [
     (258, 7, (118, 126, 140, 245)),
     (249, 4, (8, 10, 14, 255)),
     (239, 3, (65, 72, 84, 235)),
     (229, 2, (3, 4, 6, 255)),
 ]:
-    d.ellipse((CX-rad, CY-rad, CX+rad, CY+rad), outline=color, width=width)
+    d.ellipse((DIAL_CX-rad, DIAL_CY-rad, DIAL_CX+rad, DIAL_CY+rad), outline=color, width=width)
+
+# Satin radial brushing inside the central clock bezel.
+face = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+fp = face.load()
+for y in range(max(0, DIAL_CY-228), min(S, DIAL_CY+229)):
+    for x in range(max(0, DIAL_CX-228), min(S, DIAL_CX+229)):
+        rr = math.hypot(x-DIAL_CX, y-DIAL_CY)
+        if rr < 228:
+            grain = random.randrange(-5, 6)
+            shade = int(13 + 7*(1-rr/228) + grain)
+            fp[x, y] = (shade+3, shade+4, shade+7, 115)
+im = Image.alpha_composite(im, face)
 
 # Twin semi-circular gauge housings; leave center transparent for live data.
 for gx in (154, 746):
