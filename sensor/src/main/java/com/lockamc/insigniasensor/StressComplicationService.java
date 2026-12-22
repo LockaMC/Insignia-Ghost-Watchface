@@ -1,6 +1,7 @@
 package com.lockamc.insigniasensor;
 
 import android.content.SharedPreferences;
+import android.os.RemoteException;
 import androidx.wear.watchface.complications.data.ComplicationData;
 import androidx.wear.watchface.complications.data.ComplicationType;
 import androidx.wear.watchface.complications.data.PlainComplicationText;
@@ -24,6 +25,10 @@ public class StressComplicationService extends ComplicationDataSourceService {
 
     @Override public void onComplicationRequest(
             ComplicationRequest request, ComplicationRequestListener listener) {
-        listener.onComplicationData(makeData());
+        try {
+            listener.onComplicationData(makeData());
+        } catch (RemoteException e) {
+            android.util.Log.e("StressComplication", "Unable to deliver complication data", e);
+        }
     }
 }
