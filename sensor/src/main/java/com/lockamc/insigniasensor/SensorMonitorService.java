@@ -28,34 +28,68 @@ public class SensorMonitorService extends Service {
     private HealthTracker heartRateTracker;
     private final Deque<Integer> ibiWindow = new ArrayDeque<>();
 
+    private void report(String message) {
+        getSharedPreferences("stress", MODE_PRIVATE).edit()
+                .putString("diagnostic", message).apply();
+        android.util.Log.i("InsigniaSensor", message);
+    }
+
     @Override public void onCreate() {
         super.onCreate();
         createNotificationChannel();
         Notification notification = new NotificationCompat.Builder(this, CHANNEL)
                 .setSmallIcon(android.R.drawable.ic_menu_info_details)
                 .setContentTitle("Insignia sensör takibi")
-                .setContentText("Nabız ve IBI verisi izleniyor")
+                .setContentText("Samsung sensör servisine bağlanıyor")
                 .setOngoing(true).build();
         startForeground(7, notification);
+        report("Samsung Health Sensor Service bağlantısı kuruluyor...");
 
-        healthService = new HealthTrackingService(new ConnectionListener() {
-            @Override public void onConnectionSuccess() {
-                List<HealthTrackerType> available =
-                        healthService.getTrackingCapability().getSupportHealthTrackerTypes();
-                if (!available.contains(HealthTrackerType.HEART_RATE_CONTINUOUS)) return;
-                heartRateTracker = healthService.getHealthTracker(HealthTrackerType.HEART_RATE_CONTINUOUS);
-                heartRateTracker.setEventListener(new HealthTracker.TrackerEventListener() {
-                    @Override public void onDataReceived(List<DataPoint> points) {
-                        for (DataPoint point : points) consume(point);
+        try {
+            healthService = new HealthTrackingService(new ConnectionListener() {
+                @Override public void onConnectionSuccess() {
+                    try {
+                        List<HealthTrackerType> available =
+                                healthService.getTrackingCapability().getSupportHealthTrackerTypes();
+                        if (!available.contains(HealthTrackerType.HEART_RATE_CONTINUOUS)) {
+                            report("BAĞLANDI fakat HEART_RATE_CONTINUOUS desteklenmiyor. Saat/SDK yeteneği kontrol edilmeli.");
+                            return;
+                        }
+                        report("Samsung servisine bağlandı. Sürekli nabız sensörü başlatılıyor...");
+                        heartRateTracker = healthService.getHealthTracker(HealthTrackerType.HEART_RATE_CONTINUOUS);
+                        heartRateTracker.setEventListener(new HealthTracker.TrackerEventListener() {
+                            @Override public void onDataReceived(List<DataPoint> points) {
+                                for (DataPoint point : points) consume(point);
+                            }
+                            @Override public void onFlushCompleted() {
+                                report("Sensör verisi alındı; aktarım tamamlandı.");
+                            }
+                            @Override public void onError(HealthTracker.TrackerError error) {
+                                report("SENSÖR HATASI: " + String.valueOf(error));
+                            }
+                        });
+                        report("Sensör dinleyicisi açıldı. İlk nabız/IBI verisi bekleniyor...");
+                    } catch (Exception e) {
+                        report("YETENEK/SENSÖR BAŞLATMA HATASI: " + errorText(e));
                     }
-                    @Override public void onFlushCompleted() { }
-                    @Override public void onError(HealthTracker.TrackerError error) { }
-                });
-            }
-            @Override public void onConnectionEnded() { }
-            @Override public void onConnectionFailed(HealthTrackerException exception) { }
-        }, getApplicationContext());
-        healthService.connectService();
+                }
+                @Override public void onConnectionEnded() {
+                    report("Samsung sensör servisi bağlantıyı sonlandırdı.");
+                }
+                @Override public void onConnectionFailed(HealthTrackerException exception) {
+                    report("SAMSUNG SERVİS BAĞLANTI HATASI: " + errorText(exception)
+                            + ". Health Sensor Service geliştirici modu/uyumluluk kontrol edilmeli.");
+                }
+            }, getApplicationContext());
+            healthService.connectService();
+        } catch (Exception e) {
+            report("SERVİS BAŞLATMA HATASI: " + errorText(e));
+        }
+    }
+
+    private String errorText(Exception e) {
+        String message = e.getMessage();
+        return e.getClass().getSimpleName() + (message == null ? "" : ": " + message);
     }
 
     private synchronized void consume(DataPoint point) {
@@ -63,6 +97,7 @@ public class SensorMonitorService extends Service {
         Integer status = point.getValue(ValueKey.HeartRateSet.HEART_RATE_STATUS);
         List<Integer> values = point.getValue(ValueKey.HeartRateSet.IBI_LIST);
         List<Integer> statuses = point.getValue(ValueKey.HeartRateSet.IBI_STATUS_LIST);
+        int accepted = 0;
 
         if (bpm != null && bpm > 0 && status != null && status == 1) {
             getSharedPreferences("stress", MODE_PRIVATE).edit().putInt("bpm", bpm).apply();
@@ -73,17 +108,23 @@ public class SensorMonitorService extends Service {
                 int st = (statuses != null && i < statuses.size()) ? statuses.get(i) : -1;
                 if (st == 0 && v >= 300 && v <= 2000) {
                     ibiWindow.addLast(v);
+                    accepted++;
                     while (ibiWindow.size() > 60) ibiWindow.removeFirst();
                 }
             }
         }
+        getSharedPreferences("stress", MODE_PRIVATE).edit()
+                .putInt("ibi_count", ibiWindow.size()).apply();
+        if (bpm != null || values != null) {
+            report("VERİ GELİYOR. Nabız: " + (bpm == null ? "yok" : bpm)
+                    + " bpm; bu pakette kabul edilen IBI: " + accepted
+                    + "; toplam IBI örneği: " + ibiWindow.size() + ".");
+        }
         if (ibiWindow.size() >= 20) {
             double rmssd = calculateRmssd(ibiWindow);
-            // A provisional HRV-derived estimate, not Samsung's official stress score.
-            int estimate = (int)Math.max(0, Math.min(100, Math.round(100.0 - rmssd)));
+            // Experimental HRV indicator only; deliberately not presented as a clinical stress score.
             getSharedPreferences("stress", MODE_PRIVATE).edit()
-                    .putInt("estimate", estimate).putFloat("rmssd", (float)rmssd)
-                    .putBoolean("ready", true).apply();
+                    .putFloat("rmssd", (float) rmssd).putBoolean("ready", false).apply();
         }
         ComplicationDataSourceUpdateRequester.create(this,
                 new ComponentName(this, StressComplicationService.class)).requestUpdateAll();
