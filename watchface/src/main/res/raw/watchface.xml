@@ -1,53 +1,110 @@
 <?xml version="1.0" encoding="utf-8"?>
 <WatchFace width="450" height="450">
-  <Metadata key="CLOCK_TYPE" value="ANALOG" />
-  <Metadata key="PREVIEW_TIME" value="10:08:32" />
+  <Metadata key="CLOCK_TYPE" value="ANALOG"/>
+  <Metadata key="PREVIEW_TIME" value="10:08:32"/>
   <Scene backgroundColor="#ff000000">
-    <PartDraw x="16" y="16" width="418" height="418">
-      <Ellipse x="0" y="0" width="418" height="418"><Stroke color="#ff343434" thickness="3" /></Ellipse>
-      <Ellipse x="40" y="40" width="338" height="338"><Stroke color="#ff242424" thickness="2" /></Ellipse>
+    <PartDraw x="0" y="0" width="450" height="450">
+      <Ellipse x="16" y="16" width="418" height="418"><Stroke color="#ff3b3b3b" thickness="3"/></Ellipse>
+      <Ellipse x="26" y="26" width="398" height="398"><Stroke color="#ff171717" thickness="1.5"/></Ellipse>
+      <Line startX="225.0" startY="37.0" endX="225.0" endY="21.0"><Stroke color="#ffb8b8b8" thickness="3"/></Line>
+      <Line startX="245.3" startY="32.1" endX="246.3" endY="22.1"><Stroke color="#ff555555" thickness="1.2"/></Line>
+      <Line startX="265.3" startY="35.2" endX="267.4" endY="25.5"><Stroke color="#ff555555" thickness="1.2"/></Line>
+      <Line startX="284.9" startY="40.5" endX="288.0" endY="31.0"><Stroke color="#ff555555" thickness="1.2"/></Line>
+      <Line startX="303.9" startY="47.8" endX="308.0" endY="38.6"><Stroke color="#ff555555" thickness="1.2"/></Line>
+      <Line startX="319.0" startY="62.2" endX="327.0" endY="48.3"><Stroke color="#ffb8b8b8" thickness="3"/></Line>
+      <Line startX="339.0" startY="68.1" endX="344.9" endY="60.0"><Stroke color="#ff555555" thickness="1.2"/></Line>
+      <Line startX="354.8" startY="80.8" endX="361.5" endY="73.4"><Stroke color="#ff555555" thickness="1.2"/></Line>
+      <Line startX="369.2" startY="95.2" endX="376.6" endY="88.5"><Stroke color="#ff555555" thickness="1.2"/></Line>
+      <Line startX="381.9" startY="111.0" endX="390.0" endY="105.1"><Stroke color="#ff555555" thickness="1.2"/></Line>
+      <Line startX="387.8" startY="131.0" endX="401.7" endY="123.0"><Stroke color="#ffb8b8b8" thickness="3"/></Line>
+      <Line startX="402.2" startY="146.1" endX="411.4" endY="142.0"><Stroke color="#ff555555" thickness="1.2"/></Line>
+      <Line startX="409.5" startY="165.1" endX="419.0" endY="162.0"><Stroke color="#ff555555" thickness="1.2"/></Line>
+      <Line startX="414.8" startY="184.7" endX="424.5" endY="182.6"><Stroke color="#ff555555" thickness="1.2"/></Line>
+      <Line startX="417.9" startY="204.7" endX="427.9" endY="203.7"><Stroke color="#ff555555" thickness="1.2"/></Line>
+      <Line startX="413.0" startY="225.0" endX="429.0" endY="225.0"><Stroke color="#ffb8b8b8" thickness="3"/></Line>
+      <Line startX="417.9" startY="245.3" endX="427.9" endY="246.3"><Stroke color="#ff555555" thickness="1.2"/></Line>
+      <Line startX="414.8" startY="265.3" endX="424.5" endY="267.4"><Stroke color="#ff555555" thickness="1.2"/></Line>
+      <Line startX="409.5" startY="284.9" endX="419.0" endY="288.0"><Stroke color="#ff555555" thickness="1.2"/></Line>
+      <Line startX="402.2" startY="303.9" endX="411.4" endY="308.0"><Stroke color="#ff555555" thickness="1.2"/></Line>
+      <Line startX="387.8" startY="319.0" endX="401.7" endY="327.0"><Stroke color="#ffb8b8b8" thickness="3"/></Line>
+      <Line startX="381.9" startY="339.0" endX="390.0" endY="344.9"><Stroke color="#ff555555" thickness="1.2"/></Line>
+      <Line startX="369.2" startY="354.8" endX="376.6" endY="361.5"><Stroke color="#ff555555" thickness="1.2"/></Line>
+      <Line startX="354.8" startY="369.2" endX="361.5" endY="376.6"><Stroke color="#ff555555" thickness="1.2"/></Line>
+      <Line startX="339.0" startY="381.9" endX="344.9" endY="390.0"><Stroke color="#ff555555" thickness="1.2"/></Line>
+      <Line startX="319.0" startY="387.8" endX="327.0" endY="401.7"><Stroke color="#ffb8b8b8" thickness="3"/></Line>
+      <Line startX="303.9" startY="402.2" endX="308.0" endY="411.4"><Stroke color="#ff555555" thickness="1.2"/></Line>
+      <Line startX="284.9" startY="409.5" endX="288.0" endY="419.0"><Stroke color="#ff555555" thickness="1.2"/></Line>
+      <Line startX="265.3" startY="414.8" endX="267.4" endY="424.5"><Stroke color="#ff555555" thickness="1.2"/></Line>
+      <Line startX="245.3" startY="417.9" endX="246.3" endY="427.9"><Stroke color="#ff555555" thickness="1.2"/></Line>
+      <Line startX="225.0" startY="413.0" endX="225.0" endY="429.0"><Stroke color="#ffb8b8b8" thickness="3"/></Line>
+      <Line startX="204.7" startY="417.9" endX="203.7" endY="427.9"><Stroke color="#ff555555" thickness="1.2"/></Line>
+      <Line startX="184.7" startY="414.8" endX="182.6" endY="424.5"><Stroke color="#ff555555" thickness="1.2"/></Line>
+      <Line startX="165.1" startY="409.5" endX="162.0" endY="419.0"><Stroke color="#ff555555" thickness="1.2"/></Line>
+      <Line startX="146.1" startY="402.2" endX="142.0" endY="411.4"><Stroke color="#ff555555" thickness="1.2"/></Line>
+      <Line startX="131.0" startY="387.8" endX="123.0" endY="401.7"><Stroke color="#ffb8b8b8" thickness="3"/></Line>
+      <Line startX="111.0" startY="381.9" endX="105.1" endY="390.0"><Stroke color="#ff555555" thickness="1.2"/></Line>
+      <Line startX="95.2" startY="369.2" endX="88.5" endY="376.6"><Stroke color="#ff555555" thickness="1.2"/></Line>
+      <Line startX="80.8" startY="354.8" endX="73.4" endY="361.5"><Stroke color="#ff555555" thickness="1.2"/></Line>
+      <Line startX="68.1" startY="339.0" endX="60.0" endY="344.9"><Stroke color="#ff555555" thickness="1.2"/></Line>
+      <Line startX="62.2" startY="319.0" endX="48.3" endY="327.0"><Stroke color="#ffb8b8b8" thickness="3"/></Line>
+      <Line startX="47.8" startY="303.9" endX="38.6" endY="308.0"><Stroke color="#ff555555" thickness="1.2"/></Line>
+      <Line startX="40.5" startY="284.9" endX="31.0" endY="288.0"><Stroke color="#ff555555" thickness="1.2"/></Line>
+      <Line startX="35.2" startY="265.3" endX="25.5" endY="267.4"><Stroke color="#ff555555" thickness="1.2"/></Line>
+      <Line startX="32.1" startY="245.3" endX="22.1" endY="246.3"><Stroke color="#ff555555" thickness="1.2"/></Line>
+      <Line startX="37.0" startY="225.0" endX="21.0" endY="225.0"><Stroke color="#ffb8b8b8" thickness="3"/></Line>
+      <Line startX="32.1" startY="204.7" endX="22.1" endY="203.7"><Stroke color="#ff555555" thickness="1.2"/></Line>
+      <Line startX="35.2" startY="184.7" endX="25.5" endY="182.6"><Stroke color="#ff555555" thickness="1.2"/></Line>
+      <Line startX="40.5" startY="165.1" endX="31.0" endY="162.0"><Stroke color="#ff555555" thickness="1.2"/></Line>
+      <Line startX="47.8" startY="146.1" endX="38.6" endY="142.0"><Stroke color="#ff555555" thickness="1.2"/></Line>
+      <Line startX="62.2" startY="131.0" endX="48.3" endY="123.0"><Stroke color="#ffb8b8b8" thickness="3"/></Line>
+      <Line startX="68.1" startY="111.0" endX="60.0" endY="105.1"><Stroke color="#ff555555" thickness="1.2"/></Line>
+      <Line startX="80.8" startY="95.2" endX="73.4" endY="88.5"><Stroke color="#ff555555" thickness="1.2"/></Line>
+      <Line startX="95.2" startY="80.8" endX="88.5" endY="73.4"><Stroke color="#ff555555" thickness="1.2"/></Line>
+      <Line startX="111.0" startY="68.1" endX="105.1" endY="60.0"><Stroke color="#ff555555" thickness="1.2"/></Line>
+      <Line startX="131.0" startY="62.2" endX="123.0" endY="48.3"><Stroke color="#ffb8b8b8" thickness="3"/></Line>
+      <Line startX="146.1" startY="47.8" endX="142.0" endY="38.6"><Stroke color="#ff555555" thickness="1.2"/></Line>
+      <Line startX="165.1" startY="40.5" endX="162.0" endY="31.0"><Stroke color="#ff555555" thickness="1.2"/></Line>
+      <Line startX="184.7" startY="35.2" endX="182.6" endY="25.5"><Stroke color="#ff555555" thickness="1.2"/></Line>
+      <Line startX="204.7" startY="32.1" endX="203.7" endY="22.1"><Stroke color="#ff555555" thickness="1.2"/></Line>
+      <Arc centerX="225" centerY="225" width="244" height="244" startAngle="0" endAngle="359.9"><Stroke color="#ff292929" thickness="2"/></Arc>
+      <Arc centerX="225" centerY="225" width="222" height="222" startAngle="0" endAngle="359.9"><Stroke color="#ff555555" thickness="1.2"/></Arc>
+      <Arc centerX="77" centerY="245" width="92" height="92" startAngle="220" endAngle="140"><Stroke color="#ff3b3b3b" thickness="8"/></Arc>
+      <Arc centerX="77" centerY="245" width="92" height="92" startAngle="220" endAngle="140"><Stroke color="#ffe32636" thickness="2"/></Arc>
+      <Arc centerX="373" centerY="245" width="92" height="92" startAngle="220" endAngle="140"><Stroke color="#ff3b3b3b" thickness="8"/></Arc>
+      <Arc centerX="373" centerY="245" width="92" height="92" startAngle="220" endAngle="140"><Stroke color="#ffe32636" thickness="2"/></Arc>
+      <Ellipse x="219" y="219" width="12" height="12"><Fill color="#ffe32636"/></Ellipse>
     </PartDraw>
 
-    <PartText x="35" y="48" width="150" height="52">
-      <Text><Font family="SYNC_TO_DEVICE" size="22" color="#ffffffff"><Template><![CDATA[%s°]]><Parameter expression="[WEATHER.TEMPERATURE]" /></Template></Font></Text>
-    </PartText>
-    <PartText x="35" y="76" width="150" height="28">
-      <Text><Font family="SYNC_TO_DEVICE" size="13" color="#ffaaaaaa">WEATHER</Font></Text>
-    </PartText>
-
-    <PartText x="265" y="48" width="150" height="52">
-      <Text><Font family="SYNC_TO_DEVICE" size="22" color="#ffffffff"><Template><![CDATA[%s]]><Parameter expression="[STEP_COUNT]" /></Template></Font></Text>
-    </PartText>
-    <PartText x="265" y="76" width="150" height="28">
-      <Text><Font family="SYNC_TO_DEVICE" size="13" color="#ffaaaaaa">STEPS</Font></Text>
-    </PartText>
+    <PartText x="20" y="55" width="150" height="34"><Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="24" color="#ffffffff"><Template><![CDATA[%s°]]><Parameter expression="[WEATHER.TEMPERATURE]"/></Template></Font></Text></PartText>
+    <PartText x="20" y="84" width="150" height="20"><Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="11" color="#ffaaaaaa">WEATHER</Font></Text></PartText>
+    <PartText x="280" y="55" width="150" height="34"><Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="24" color="#ffffffff"><Template><![CDATA[%s]]><Parameter expression="[STEP_COUNT]"/></Template></Font></Text></PartText>
+    <PartText x="280" y="84" width="150" height="20"><Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="11" color="#ffaaaaaa">STEPS</Font></Text></PartText>
 
     <PartDraw x="112" y="112" width="226" height="226">
-      <Ellipse x="0" y="0" width="226" height="226"><Stroke color="#ff777777" thickness="2" /></Ellipse>
-      <Ellipse x="8" y="8" width="210" height="210"><Stroke color="#ff292929" thickness="1" /></Ellipse>
-      <Ellipse x="108" y="108" width="10" height="10"><Fill color="#ffe32636" /></Ellipse>
+      <Ellipse x="0" y="0" width="226" height="226"><Stroke color="#ff777777" thickness="2"/></Ellipse>
+      <Ellipse x="8" y="8" width="210" height="210"><Stroke color="#ff292929" thickness="1"/></Ellipse>
+      <Ellipse x="108" y="108" width="10" height="10"><Fill color="#ffe32636"/></Ellipse>
     </PartDraw>
     <AnalogClock x="112" y="112" width="226" height="226">
-      <HourHand resource="hour" x="103" y="25" width="20" height="100" pivotX="0.5" pivotY="0.90" tintColor="#ffffffff" />
-      <MinuteHand resource="minute" x="106" y="11" width="14" height="115" pivotX="0.5" pivotY="0.91" tintColor="#ffffffff" />
-      <SecondHand resource="second" x="111" y="6" width="4" height="120" pivotX="0.5" pivotY="0.92" tintColor="#ffe32636"><Variant mode="AMBIENT" target="alpha" value="0" /></SecondHand>
+      <HourHand resource="hour" x="103" y="25" width="20" height="100" pivotX="0.5" pivotY="0.90" tintColor="#ffffffff"/>
+      <MinuteHand resource="minute" x="106" y="11" width="14" height="115" pivotX="0.5" pivotY="0.91" tintColor="#ffffffff"/>
+      <SecondHand resource="second" x="111" y="6" width="4" height="120" pivotX="0.5" pivotY="0.92" tintColor="#ffe32636"><Variant mode="AMBIENT" target="alpha" value="0"/></SecondHand>
     </AnalogClock>
 
-    <DigitalClock x="105" y="322" width="240" height="58">
-      <TimeText format="hh" x="0" y="0" width="105" height="58"><Font family="SYNC_TO_DEVICE" size="52" color="#ffffffff" /></TimeText>
-      <TimeText format="mm" x="135" y="0" width="105" height="58"><Font family="SYNC_TO_DEVICE" size="52" color="#ffffffff" /></TimeText>
+    <PartText x="23" y="217" width="108" height="24"><Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="13" color="#ffaaaaaa">STRESS</Font></Text></PartText>
+    <PartText x="23" y="242" width="108" height="30"><Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="22" color="#ffffffff">--</Font></Text></PartText>
+    <PartText x="319" y="217" width="108" height="24"><Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="13" color="#ffaaaaaa">BATTERY</Font></Text></PartText>
+    <PartText x="319" y="242" width="108" height="30"><Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="22" color="#ffffffff"><Template><![CDATA[%s%%]]><Parameter expression="[BATTERY_PERCENT]"/></Template></Font></Text></PartText>
+
+    <DigitalClock x="105" y="326" width="240" height="54">
+      <TimeText format="hh" x="0" y="0" width="105" height="54"><Font family="SYNC_TO_DEVICE" size="50" color="#ffffffff"/></TimeText>
+      <TimeText format="mm" x="135" y="0" width="105" height="54"><Font family="SYNC_TO_DEVICE" size="50" color="#ffffffff"/></TimeText>
     </DigitalClock>
-    <PartText x="210" y="322" width="30" height="58"><Text><Font family="SYNC_TO_DEVICE" size="48" color="#ffe32636">:</Font></Text></PartText>
-
-    <PartText x="125" y="382" width="200" height="24">
-      <Text><Font family="SYNC_TO_DEVICE" size="16" color="#ffcccccc"><Template><![CDATA[%s.%s.%s]]><Parameter expression="[DAY_OF_MONTH]" /><Parameter expression="[MONTH]" /><Parameter expression="[YEAR]" /></Template></Font></Text>
+    <PartText x="210" y="326" width="30" height="54"><Text><Font family="SYNC_TO_DEVICE" size="46" color="#ffe32636">:</Font></Text></PartText>
+    <PartText x="110" y="382" width="230" height="42">
+      <TextCircular centerX="225" centerY="395" width="220" height="52" startAngle="250" endAngle="110" direction="CLOCKWISE" align="CENTER">
+        <Font family="SYNC_TO_DEVICE" size="15" color="#ffcccccc"><Template><![CDATA[%s  %s  %s]]><Parameter expression="[DAY_OF_MONTH]"/><Parameter expression="[MONTH]"/><Parameter expression="[YEAR]"/></Template></Font>
+      </TextCircular>
     </PartText>
-
-    <PartText x="28" y="315" width="100" height="28">
-      <Text><Font family="SYNC_TO_DEVICE" size="20" color="#ffffffff"><Template><![CDATA[%s%%]]><Parameter expression="[BATTERY_PERCENT]" /></Template></Font></Text>
-    </PartText>
-    <PartText x="28" y="342" width="100" height="22"><Text><Font family="SYNC_TO_DEVICE" size="12" color="#ffaaaaaa">BATTERY</Font></Text></PartText>
-
-lot>
   </Scene>
 </WatchFace>
