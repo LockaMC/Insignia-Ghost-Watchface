@@ -18,13 +18,13 @@ jobs:
           java-version: "17"
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
-      - name: Build watchface and sensor bridge
-        run: gradle :watchface:assembleDebug :sensor:assembleDebug
+      - name: Build resource-only watchface release and sensor bridge debug
+        run: gradle :watchface:assembleRelease :sensor:assembleDebug
       - name: Upload APKs
         uses: actions/upload-artifact@v4
         with:
           name: insignia-ghost-apks
           path: |
-            watchface/build/outputs/apk/debug/*.apk
+            watchface/build/outputs/apk/release/*.apk
             sensor/build/outputs/apk/debug/*.apk
           if-no-files-found: error
